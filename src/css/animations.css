@@ -1,0 +1,211 @@
+/* ============================================================
+   E&A MEDIA — animations.css
+   All keyframes, transitions, and scroll-reveal states
+   ============================================================ */
+
+/* ========= SCROLL REVEAL (controlled by animations.js) ========= */
+
+/* Initial state — invisible and shifted */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+}
+
+/* Visible state — set by Intersection Observer in animations.js */
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children — each child delays slightly */
+.reveal-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth);
+}
+
+.reveal-children.is-visible > *:nth-child(1) { transition-delay: 0ms;   opacity: 1; transform: translateY(0); }
+.reveal-children.is-visible > *:nth-child(2) { transition-delay: 100ms; opacity: 1; transform: translateY(0); }
+.reveal-children.is-visible > *:nth-child(3) { transition-delay: 200ms; opacity: 1; transform: translateY(0); }
+.reveal-children.is-visible > *:nth-child(4) { transition-delay: 300ms; opacity: 1; transform: translateY(0); }
+.reveal-children.is-visible > *:nth-child(5) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+.reveal-children.is-visible > *:nth-child(6) { transition-delay: 500ms; opacity: 1; transform: translateY(0); }
+
+/* Slide in from left */
+.reveal--left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+}
+.reveal--left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide in from right */
+.reveal--right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+}
+.reveal--right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scale in */
+.reveal--scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-bounce);
+}
+.reveal--scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========= HERO ENTRANCE ANIMATION ========= */
+
+/* Hero text elements animate on page load — no scroll trigger needed */
+.hero__text .hero__headline {
+  animation: heroFadeUp 1s var(--ease-sharp) 0.2s both;
+}
+
+.hero__text .hero__sub {
+  animation: heroFadeUp 1s var(--ease-sharp) 0.4s both;
+}
+
+.hero__text .hero__ctas {
+  animation: heroFadeUp 1s var(--ease-sharp) 0.6s both;
+}
+
+.hero__scroll-indicator {
+  animation: heroFadeUp 1s var(--ease-sharp) 1s both;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========= SCROLL INDICATOR ========= */
+
+@keyframes scrollPulse {
+  0%   { transform: scaleY(1);   opacity: 0.5; }
+  50%  { transform: scaleY(0.5); opacity: 1; }
+  100% { transform: scaleY(1);   opacity: 0.5; }
+}
+
+/* ========= NAV ENTRANCE ========= */
+
+.nav {
+  animation: navDrop 0.8s var(--ease-sharp) both;
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========= HOVER EFFECTS — Nav line underline ========= */
+/* Already in style.css via .nav__link::after — defined here for completeness */
+
+/* ========= MOBILE MENU OVERLAY ========= */
+
+.nav__menu {
+  transition: opacity var(--dur-normal) var(--ease-smooth);
+}
+
+/* Mobile menu open state — handled in responsive.css */
+
+/* ========= STAT NUMBER COUNT-UP (optional enhancement) ========= */
+/* Stats animate from 0 to their value when they become visible */
+/* JS in animations.js handles the count-up trigger */
+.stat__number {
+  transition: color 0.3s var(--ease-smooth);
+}
+
+/* ========= GALLERY ITEMS — staggered grid entrance ========= */
+.gallery__grid .gallery__item {
+  opacity: 0;
+  transform: scale(0.96) translateY(20px);
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth);
+}
+
+.gallery__grid.is-visible .gallery__item:nth-child(1)  { transition-delay: 0ms;   opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(2)  { transition-delay: 80ms;  opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(3)  { transition-delay: 160ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(4)  { transition-delay: 240ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(5)  { transition-delay: 320ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(6)  { transition-delay: 400ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(7)  { transition-delay: 480ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(8)  { transition-delay: 560ms; opacity: 1; transform: scale(1) translateY(0); }
+.gallery__grid.is-visible .gallery__item:nth-child(n+9){ transition-delay: 600ms; opacity: 1; transform: scale(1) translateY(0); }
+
+/* ========= SERVICE CARDS — staggered entrance ========= */
+.services__grid .service-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth),
+    border-color var(--dur-normal) var(--ease-smooth),
+    background-color var(--dur-normal) var(--ease-smooth);
+}
+
+.services__grid.is-visible .service-card:nth-child(1) { transition-delay: 0ms;   opacity: 1; transform: translateY(0); }
+.services__grid.is-visible .service-card:nth-child(2) { transition-delay: 120ms; opacity: 1; transform: translateY(0); }
+.services__grid.is-visible .service-card:nth-child(3) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.services__grid.is-visible .service-card:nth-child(4) { transition-delay: 360ms; opacity: 1; transform: translateY(0); }
+
+/* ========= REDUCED MOTION ========= */
+/* Respect users who prefer less animation */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale,
+  .reveal-children > *,
+  .gallery__grid .gallery__item,
+  .services__grid .service-card,
+  .hero__text .hero__headline,
+  .hero__text .hero__sub,
+  .hero__text .hero__ctas,
+  .hero__scroll-indicator,
+  .nav {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__scroll-arrow {
+    animation: none;
+  }
+}

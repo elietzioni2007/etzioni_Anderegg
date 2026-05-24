@@ -1,0 +1,226 @@
+/* ============================================================
+   E&A MEDIA — responsive.css
+   All breakpoints and mobile-specific overrides
+   Mobile-first: styles here OVERRIDE the desktop styles in style.css
+   ============================================================ */
+
+/* ============================================================
+   BREAKPOINTS:
+   480px  — Large mobile (landscape phone)
+   768px  — Tablet (portrait)
+   1024px — Desktop (small laptop)
+   1440px — Large desktop
+   ============================================================ */
+
+
+/* ========= 1024px AND BELOW — Tablet / Small laptop ========= */
+
+@media (max-width: 1024px) {
+
+  /* About: stack vertically */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .about__image {
+    order: -1; /* Image above text on tablet */
+  }
+
+  .about__image img {
+    height: 450px;
+  }
+
+  /* Contact: stack vertically */
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Gallery: 2 columns */
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset masonry spans */
+  .gallery__item:nth-child(3n+1) {
+    grid-row: auto;
+    aspect-ratio: 4/5;
+  }
+
+}
+
+
+/* ========= 768px AND BELOW — Mobile / Tablet portrait ========= */
+
+@media (max-width: 768px) {
+
+  /* ---- Nav ---- */
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 5, 5, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-normal) var(--ease-smooth);
+    z-index: 999;
+  }
+
+  .nav__menu.is-open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav__link {
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    color: var(--color-primary);
+  }
+
+  .nav__cta {
+    font-size: 1rem;
+    padding: 0.8em 2em;
+  }
+
+  .nav__burger {
+    display: flex;
+    position: relative;
+    z-index: 1001;
+  }
+
+  /* ---- Sections ---- */
+  :root {
+    --section-padding: clamp(3.5rem, 8vw, 5rem);
+  }
+
+  /* ---- Hero ---- */
+  .hero__headline {
+    font-size: clamp(3rem, 12vw, 6rem);
+  }
+
+  .hero__sub {
+    font-size: 1rem;
+  }
+
+  .hero__ctas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---- About ---- */
+  .about__stats {
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .about__image img {
+    height: 350px;
+  }
+
+  /* ---- Services ---- */
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---- Gallery ---- */
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xs);
+  }
+
+  /* ---- Team ---- */
+  .team__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* ---- Testimonials ---- */
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---- Contact ---- */
+  .contact__social {
+    gap: var(--space-md);
+  }
+
+  /* ---- Footer ---- */
+  .footer__top {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .footer__links {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* ========= 480px AND BELOW — Small mobile ========= */
+
+@media (max-width: 480px) {
+
+  /* Gallery: single column */
+  .gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Team: single column */
+  .team__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats: wrap to 2 columns */
+  .about__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* Hero: ensure not too tall on small screens */
+  .section--hero {
+    min-height: 100svh; /* Safe viewport height for mobile browsers */
+  }
+
+  /* Remove large horizontal padding */
+  :root {
+    --container-padding: 1.25rem;
+  }
+
+}
+
+
+/* ========= 1440px AND ABOVE — Large desktop ========= */
+
+@media (min-width: 1440px) {
+
+  /* Gallery: 4 columns on very large screens */
+  .gallery__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Services: 4 columns if 4+ cards */
+  .services__grid:has(.service-card:nth-child(4)) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}

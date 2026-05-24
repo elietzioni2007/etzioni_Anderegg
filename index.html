@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ========= SEO — FILL FROM /content/copy.md [META] ========= -->
+  <title>[CLIENT NAME] — [TAGLINE]</title>
+  <meta name="description" content="[META DESCRIPTION FROM COPY.MD]">
+  <meta name="keywords" content="[relevant keywords], Bern, Schweiz">
+  <meta name="author" content="[CLIENT NAME]">
+  <link rel="canonical" href="https://[client-domain].ch/">
+
+  <!-- ========= OPEN GRAPH (Social sharing) ========= -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[CLIENT NAME] — [TAGLINE]">
+  <meta property="og:description" content="[OG DESCRIPTION FROM COPY.MD]">
+  <meta property="og:image" content="/assets/photos/hero/og-image.jpg">
+  <meta property="og:url" content="https://[client-domain].ch/">
+  <meta property="og:locale" content="de_CH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[CLIENT NAME] — [TAGLINE]">
+  <meta name="twitter:description" content="[OG DESCRIPTION]">
+  <meta name="twitter:image" content="/assets/photos/hero/og-image.jpg">
+
+  <!-- ========= FAVICON ========= -->
+  <link rel="icon" type="image/x-icon" href="/assets/logos/favicon.ico">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/logos/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logos/favicon.png">
+
+  <!-- ========= FONTS — Update name in brand.md ========= -->
+  <!-- Replace the Google Fonts URL with the ones from brand.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- ========= STYLES ========= -->
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/animations.css">
+  <link rel="stylesheet" href="src/css/responsive.css">
+
+  <!-- ========= SCHEMA.ORG (Local Business — adjust for client type) ========= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "[CLIENT NAME]",
+    "description": "[SHORT DESCRIPTION]",
+    "url": "https://[client-domain].ch",
+    "telephone": "[+41 XX XXX XX XX]",
+    "email": "[info@client.ch]",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[Street and Number]",
+      "addressLocality": "[City]",
+      "postalCode": "[ZIP]",
+      "addressCountry": "CH"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    ],
+    "sameAs": [
+      "https://instagram.com/[handle]",
+      "https://linkedin.com/company/[handle]"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav id="nav" class="nav" role="navigation" aria-label="Hauptnavigation">
+  <div class="container nav__inner">
+
+    <!-- Logo — uses logo.svg from brand.md -->
+    <a href="#hero" class="nav__logo" aria-label="[CLIENT NAME] — Startseite">
+      <img src="/assets/logos/logo.svg" alt="[CLIENT NAME] Logo" width="140" height="40">
+    </a>
+
+    <!-- Desktop navigation links — update from copy.md [NAV] -->
+    <ul class="nav__menu" role="list">
+      <li><a href="#about" class="nav__link">[Nav Link 1]</a></li>
+      <li><a href="#services" class="nav__link">[Nav Link 2]</a></li>
+      <li><a href="#work" class="nav__link">[Nav Link 3]</a></li>
+      <li><a href="#contact" class="nav__cta btn btn--accent">[CTA Text]</a></li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</nav>
+
+
+<!-- ==================== HERO ==================== -->
+<!-- LAYOUT: Adjust based on sections.md — Video / Image / Split / Text-only -->
+<section id="hero" class="section section--hero">
+
+  <!-- OPTION A/B: Full-screen media background -->
+  <!-- For VIDEO hero — uncomment and delete image block below -->
+  <!--
+  <div class="hero__media">
+    <video autoplay muted loop playsinline poster="/assets/photos/hero/hero-01.jpg">
+      <source src="/assets/videos/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+  </div>
+  -->
+
+  <!-- For IMAGE hero — use this (delete if using video) -->
+  <div class="hero__media">
+    <img src="/assets/photos/hero/hero-01.jpg" 
+         alt="[Descriptive alt from copy.md]" 
+         loading="eager"
+         width="1920" height="1080">
+    <div class="hero__overlay"></div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="container hero__content">
+    <div class="hero__text reveal">
+      <h1 class="hero__headline">[HERO HEADLINE FROM COPY.MD]</h1>
+      <p class="hero__sub">[HERO SUBHEADLINE FROM COPY.MD]</p>
+      <div class="hero__ctas">
+        <a href="#work" class="btn btn--primary">[CTA Button 1]</a>
+        <a href="#contact" class="btn btn--outline">[CTA Button 2]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll-indicator" aria-hidden="true">
+    <span class="hero__scroll-text">Scroll</span>
+    <div class="hero__scroll-arrow"></div>
+  </div>
+
+</section>
+
+
+<!-- ==================== ABOUT / INTRO ==================== -->
+<!-- LAYOUT: Adjust based on sections.md -->
+<section id="about" class="section section--about">
+  <div class="container">
+
+    <!-- OPTION B: Text left + Image right -->
+    <div class="about__grid">
+      <div class="about__text reveal">
+        <span class="section__label">[Section label, e.g. "Über uns"]</span>
+        <h2 class="section__heading">[ABOUT HEADING FROM COPY.MD]</h2>
+        <div class="about__body">
+          <p>[About paragraph 1 from copy.md]</p>
+          <p>[About paragraph 2 from copy.md]</p>
+        </div>
+
+        <!-- Stats — only if in sections.md -->
+        <div class="about__stats">
+          <div class="stat">
+            <span class="stat__number">[25+]</span>
+            <span class="stat__label">[Jahre Erfahrung]</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">[500+]</span>
+            <span class="stat__label">[Kunden]</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">[3]</span>
+            <span class="stat__label">[Standorte]</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__image reveal">
+        <figure>
+          <img src="/assets/photos/team/team-main.jpg" 
+               alt="[Team/about image description]" 
+               loading="lazy"
+               width="800" height="1000">
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==================== SERVICES ==================== -->
+<!-- LAYOUT: Adjust card count + style based on sections.md -->
+<section id="services" class="section section--services section--alt">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <span class="section__label">[Section label e.g. "Leistungen"]</span>
+      <h2 class="section__heading">[SERVICES HEADING FROM COPY.MD]</h2>
+      <p class="section__sub">[Services subheading if exists]</p>
+    </div>
+
+    <!-- Update number of cards from sections.md -->
+    <div class="services__grid reveal">
+
+      <div class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <!-- Replace with actual SVG icon from /assets/icons/ or inline SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="service-card__title">[Service 1 Title]</h3>
+        <p class="service-card__desc">[Service 1 Description from copy.md]</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="service-card__title">[Service 2 Title]</h3>
+        <p class="service-card__desc">[Service 2 Description from copy.md]</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M6 28V14l10-10 10 10v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="12" y="20" width="8" height="8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="service-card__title">[Service 3 Title]</h3>
+        <p class="service-card__desc">[Service 3 Description from copy.md]</p>
+      </div>
+
+      <!-- Add more service-card divs as needed from copy.md -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== WORK / GALLERY ==================== -->
+<!-- LAYOUT: Adjust grid type based on sections.md -->
+<section id="work" class="section section--work">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <span class="section__label">[e.g. "Unsere Arbeit"]</span>
+      <h2 class="section__heading">[GALLERY HEADING FROM COPY.MD]</h2>
+    </div>
+
+    <!-- Gallery grid — Cursor: use ALL images from /assets/photos/gallery/ -->
+    <div class="gallery__grid reveal">
+
+      <!-- These items are generated from /assets/photos/gallery/ -->
+      <!-- Cursor: loop through all images and create these cards -->
+      <figure class="gallery__item">
+        <img src="/assets/photos/gallery/[image-01].jpg" 
+             alt="[Image caption from copy.md or filename]" 
+             loading="lazy" width="800" height="600">
+        <figcaption class="gallery__caption">
+          <span>[Project/image title]</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 13L13 3M13 3H5M13 3v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </figcaption>
+      </figure>
+
+      <!-- Add more gallery__item elements for each image in /assets/photos/gallery/ -->
+
+    </div>
+
+    <!-- Optional CTA after gallery -->
+    <!-- <div class="gallery__cta"><a href="#contact" class="btn btn--outline">[CTA from copy.md]</a></div> -->
+
+  </div>
+</section>
+
+
+<!-- ==================== TEAM ==================== -->
+<!-- Only include if sections.md says YES -->
+<!-- If not needed, delete this entire block -->
+<section id="team" class="section section--team section--alt">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <span class="section__label">[e.g. "Das Team"]</span>
+      <h2 class="section__heading">[TEAM HEADING FROM COPY.MD]</h2>
+    </div>
+
+    <div class="team__grid reveal">
+
+      <div class="team-card">
+        <figure class="team-card__photo">
+          <img src="/assets/photos/team/[person1].jpg" 
+               alt="[Person 1 Name] — [Role]" 
+               loading="lazy" width="400" height="500">
+        </figure>
+        <div class="team-card__info">
+          <h3 class="team-card__name">[Person 1 Name]</h3>
+          <p class="team-card__role">[Person 1 Role]</p>
+        </div>
+      </div>
+
+      <!-- Add more team-card elements from copy.md [TEAM] -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<!-- Only include if sections.md says YES -->
+<!-- If not needed, delete this entire block -->
+<section id="testimonials" class="section section--testimonials">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <span class="section__label">[e.g. "Kundenstimmen"]</span>
+      <h2 class="section__heading">[TESTIMONIALS HEADING FROM COPY.MD]</h2>
+    </div>
+
+    <div class="testimonials__grid reveal">
+
+      <blockquote class="testimonial">
+        <div class="testimonial__stars" aria-label="5 Sterne">★★★★★</div>
+        <p class="testimonial__quote">"[Review text from copy.md]"</p>
+        <footer class="testimonial__author">
+          <span class="testimonial__name">[Name]</span>
+          <span class="testimonial__source">via Google</span>
+        </footer>
+      </blockquote>
+
+      <!-- Add more blockquote testimonials from copy.md [TESTIMONIALS] -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="section section--contact section--alt">
+  <div class="container">
+
+    <div class="contact__grid">
+
+      <div class="contact__info reveal">
+        <span class="section__label">[e.g. "Kontakt"]</span>
+        <h2 class="section__heading">[CONTACT HEADING FROM COPY.MD]</h2>
+        <p class="contact__sub">[CONTACT SUBHEADING FROM COPY.MD]</p>
+
+        <ul class="contact__details" role="list">
+          <li>
+            <a href="mailto:[EMAIL FROM BRAND.MD]" class="contact__detail-link">
+              [Email from brand.md]
+            </a>
+          </li>
+          <li>
+            <a href="tel:[PHONE FROM BRAND.MD]" class="contact__detail-link">
+              [Phone from brand.md]
+            </a>
+          </li>
+          <li>
+            <address>[Address from brand.md]</address>
+          </li>
+        </ul>
+
+        <!-- Social links — from brand.md -->
+        <div class="contact__social">
+          <a href="[Instagram URL]" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <!-- Instagram SVG icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="[LinkedIn URL]" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 11v6M8 8v.01M12 17v-4a2 2 0 014 0v4M12 11v6"/></svg>
+          </a>
+          <!-- Add more social icons from brand.md as needed -->
+        </div>
+      </div>
+
+      <!-- CONTACT FORM — Formspree by default -->
+      <!-- Replace xyzabcde with actual Formspree form ID from brand.md -->
+      <div class="contact__form-wrap reveal">
+        <form class="contact__form" action="https://formspree.io/f/xyzabcde" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Neue Anfrage — [CLIENT NAME]">
+
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Dein Name" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">E-Mail</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="deine@email.ch" required autocomplete="email">
+          </div>
+
+          <!-- Optional phone field — remove if not in sections.md -->
+          <!-- <div class="form-group">
+            <label for="phone" class="form-label">Telefon</label>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+41 79 000 00 00" autocomplete="tel">
+          </div> -->
+
+          <div class="form-group">
+            <label for="message" class="form-label">Nachricht</label>
+            <textarea id="message" name="message" class="form-input form-textarea" placeholder="Wie können wir dir helfen?" rows="5" required></textarea>
+          </div>
+
+          <!-- GDPR / Datenschutz checkbox — required for Swiss/EU sites -->
+          <div class="form-group form-group--checkbox">
+            <label class="form-checkbox">
+              <input type="checkbox" name="gdpr" required>
+              <span>Ich stimme der <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> zu.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--accent btn--full">
+            [Submit button text from copy.md]
+          </button>
+
+          <!-- Success/Error messages (shown via JS) -->
+          <div class="form-message form-message--success" role="alert" aria-live="polite" hidden>
+            [Success message from copy.md]
+          </div>
+          <div class="form-message form-message--error" role="alert" aria-live="polite" hidden>
+            Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreib uns direkt.
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="footer" class="footer" role="contentinfo">
+  <div class="container footer__inner">
+
+    <div class="footer__top">
+      <!-- Footer logo — white version for dark footer -->
+      <a href="#hero" class="footer__logo" aria-label="[CLIENT NAME] — nach oben">
+        <img src="/assets/logos/logo-white.svg" alt="[CLIENT NAME] Logo" width="120" height="36" loading="lazy">
+      </a>
+
+      <!-- Optional tagline -->
+      <p class="footer__tagline">[Footer tagline from copy.md]</p>
+
+      <!-- Social icons -->
+      <div class="footer__social">
+        <a href="[Instagram]" target="_blank" rel="noopener noreferrer" aria-label="Instagram auf Instagram folgen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="[TikTok]" target="_blank" rel="noopener noreferrer" aria-label="Auf TikTok folgen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+        <!-- Add more social icons from brand.md -->
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">
+        © <span class="current-year"></span> [CLIENT NAME]. Alle Rechte vorbehalten.
+      </p>
+      <nav class="footer__links" aria-label="Footer Navigation">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+      </nav>
+      <!-- E&A Media credit — do not remove -->
+      <p class="footer__credit">
+        <a href="https://etzioni-anderegg.ch" target="_blank" rel="noopener noreferrer">
+          Website by E&A Media
+        </a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ========= SCRIPTS ========= -->
+<script src="src/js/main.js" defer></script>
+<script src="src/js/animations.js" defer></script>
+
+</body>
+</html>
